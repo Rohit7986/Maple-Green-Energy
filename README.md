@@ -7,14 +7,14 @@ The marketing site for [maplegreenenergy.com](https://maplegreenenergy.com), reb
 - Next.js 16 (App Router, Cache Components). Every page is prerendered as static HTML.
 - TypeScript and Tailwind CSS 4
 - Fonts: Montserrat (headings) and Heebo (body), self-hosted via Fontsource
-- Contact form: a Next.js route handler that sends email through [Resend](https://resend.com)
+- Contact form: a Next.js route handler. Emails info@maplegreenenergy.com from `email@maplegreenenergy.com` (same settings as the old WordPress form), sending through the existing mailbox over SMTP or through [Resend](https://resend.com)
 - Hosting: Vercel
 
 ## Local development
 
 ```bash
 npm install
-cp .env.example .env.local   # add RESEND_API_KEY to test the contact form
+cp .env.example .env.local   # add SMTP_PASS (or RESEND_API_KEY) to test the contact form
 npm run dev                  # http://localhost:3000
 npm run build                # production build
 npm run lint
@@ -52,8 +52,8 @@ URLs match the old WordPress site (with trailing slashes). Old URLs that no long
 ## Deploying on Vercel
 
 1. Import this repository in Vercel. The framework (Next.js) is detected automatically.
-2. Add the environment variables from `.env.example` (at least `RESEND_API_KEY`).
-3. In Resend, verify the `maplegreenenergy.com` domain for sending. This adds DNS records for sending only and does not affect existing email (MX records).
+2. Add the contact form environment variables from `.env.example`. Simplest: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` (email@maplegreenenergy.com) and `SMTP_PASS` for the existing mailbox, which needs no DNS changes.
+3. Alternatively use Resend: set `RESEND_API_KEY` and verify the domain in Resend (adds sending-only DNS records; email MX records are untouched).
 4. In Vercel > Project > Settings > Domains, add `maplegreenenergy.com` and `www.maplegreenenergy.com`.
 5. At the DNS provider, point the apex `A` record and the `www` `CNAME` to the values Vercel shows. **Do not change the MX or other email records.**
 
